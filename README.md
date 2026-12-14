@@ -1,53 +1,90 @@
-# NomadaApp
-First official version of NomadaApp. The official loyalty program for a local craft brewery at Hermosillo. Son.
-
-[Click here to download APK](https://expo.dev/artifacts/eas/2baV__kr96oL9yJ9VasFGl5fvALKVT1_U92vq-Z31wY.aab)
-
-Developed a cross-platform loyalty application for a local brewery to drive customer retention and automate point
-tracking.
-
-Built a responsive, user-friendly frontend utilizing FlutterFlow and React to streamline the customer experience
-across mobile devices.
-
-Integrated Firebase to manage secure user authentication, maintain real-time customer profiles, and handle backend
-database storage.
-
-Engineered a custom Python bridge to connect the application’s software components, ensuring seamless data flow
-and reliable system integration.
-
-## Screenshots:
 <div align="center">
 
+<img src="screenshots/banner.png" alt="Nómada BeerPass Club" width="100%" />
+
+# Nómada — BeerPass Club
+
+**The loyalty app for Cervecería Nómada, a craft-beer taproom in Hermosillo, Sonora, Mexico.**
+
+[App Store](https://apps.apple.com/app/id6845741055) · [Google Play](https://play.google.com/store/apps/details?id=com.cervecerianomada.app) · [nomadahmo.com](https://nomadahmo.com)
+
+![Expo](https://img.shields.io/badge/Expo_SDK_57-000020?logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-20232A?logo=react&logoColor=61DAFB)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?logo=cloudflare&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-live-000000?logo=apple)
+![Android](https://img.shields.io/badge/Android-live-3DDC84?logo=android&logoColor=white)
+
+</div>
+
+> This is a public showcase. The source code lives in a private repository because it runs a real business with real customer balances.
+
+---
+
+## What it is
+
+Customers sign up and get a **BeerPass**, which is a personal QR code. Each time they pay at the tap, the bartender scans it and the customer earns cashback in **NMXN** (Nómada pesos) to spend freely on beer, seasonal cans or merch.
+
+## Features
+
+It's a single app with two roles:
+
+| Customer | Bartender |
+|---|---|
+| Personal QR you can spin, or tap for a brightness boost | QR scanner to charge a ticket or redeem a reward |
+| Live NMXN balance and activity history | Quick-price buttons, no calculator needed |
+| Rewards catalog that shows what you can and can't afford | Merch tracked separately at its own rate |
+| In-app account deletion | Cashback rates, promos and rewards change live, with no app update |
+
+## Screenshots
+
+<div align="center">
 <table>
   <tr>
-    <td align="center">
-      <b>Login</b><br/><br/>
-      <img width="220" alt="Login Screen" src="https://github.com/user-attachments/assets/5cc7e000-1770-43cf-804b-e0dd55a24e5e" />
-    </td>
-    <td align="center">
-      <b>Register</b><br/><br/>
-      <img width="220" alt="Register Screen" src="https://github.com/user-attachments/assets/f21b68ee-fb23-49cb-b8db-d838a71b9e2d" />
-    </td>
-  </tr>
-</table>
-
-
-### Homescreen and rewards
- 
-<table>
-  <tr>
-    <td align="center">
-      <b>Home (New Account)</b><br/><br/>
-      <img width="220" alt="Home Screen New Account" src="https://github.com/user-attachments/assets/e50c65b7-1937-408a-97cd-6509f4db16bf" />
-    </td>
-    <td align="center">
-      <b>Home (With Activity)</b><br/><br/>
-      <img width="220" alt="Home Screen With Movements" src="https://github.com/user-attachments/assets/8ede5c8e-bc74-4e90-9583-bf70d3d1919d" />
-    </td>
-    <td align="center">
-      <b>Rewards Catalog</b><br/><br/>
-      <img width="220" alt="Store Screen" src="https://github.com/user-attachments/assets/fcf2b407-2d4b-40e8-ae59-62ff3736c314" />
-    </td>
+    <td align="center"><b>Login</b><br/><br/><img src="screenshots/login.png" width="200" /></td>
+    <td align="center"><b>BeerPass</b><br/><br/><img src="screenshots/beerpass.png" width="200" /></td>
+    <td align="center"><b>Activity</b><br/><br/><img src="screenshots/activity.png" width="200" /></td>
+    <td align="center"><b>Rewards</b><br/><br/><img src="screenshots/rewards.png" width="200" /></td>
   </tr>
 </table>
 </div>
+
+## Tech stack
+
+| | |
+|---|---|
+| **Mobile** | **Expo SDK 57** · **React Native** (New Architecture) · **React 19** · React Navigation |
+| **Motion & feel** | **Reanimated 4** · Gesture Handler · Expo Haptics · Expo Brightness |
+| **Backend** | **Firebase Auth** · **Cloud Firestore** |
+| **Security** | **Firestore Security Rules** · Firebase Emulator test suite |
+| **Delivery** | **EAS Build & Submit** · App Store · Google Play |
+| **Web** | **Firebase Hosting** · **Cloudflare** · iOS Universal Links / Android App Links · custom-domain email |
+
+## Engineering highlights
+
+### A ledger the client can't cheat
+No backend server: the app writes straight to Firestore, so the security rules are the backend.
+- Every balance change is written atomically with its own linked transaction record.
+- Only staff can add balance to clients.
+- Every different transaction is typed with its own icon. And server-side caps for every transaction.
+- Customers read only their own data and can never change their balance.
+- Double-charge protection on the scanner.
+- **78 automated rules tests** run against the Firebase emulator to cover these cases.
+
+### Live configuration
+Cashback rates by weekday, merch rate, quick prices, welcome bonus and rewards live in Firestore. The admin changes them in the app and every phone updates instantly.
+
+## Project delivery
+
+Mar – Dec 2026 · Sole developer, from start to finish.
+
+| Phase | Delivered |
+|---|---|
+| **Discovery & MVP** | Requirements with the client, working prototype tested by staff |
+| **Product build** | Customer and bartender apps, rewards system, admin tools |
+| **Security & QA** | Hardened database rules, automated test suite |
+| **Launch** | Published on the App Store and Google Play, website and branded email |
+
+---
+
+Designed, built and launched by [@publoo](https://github.com/publoo) for Cervecería Nómada, Hermosillo, Sonora.
