@@ -29,12 +29,12 @@ Customers sign up and get a **BeerPass**, which is a personal QR code. Each time
 
 It's a single app with two roles:
 
-| Customer | Bartender |
-|---|---|
-| Personal QR you can spin, or tap for a brightness boost | QR scanner to charge a ticket or redeem a reward |
-| Live NMXN balance and activity history | Quick-price buttons, no calculator needed |
-| Rewards catalog that shows what you can and can't afford | Merch tracked separately at its own rate |
-| In-app account deletion | Cashback rates, promos and rewards change live, with no app update |
+| Customer                                                 | Bartender                                                          |
+| -------------------------------------------------------- | ------------------------------------------------------------------ |
+| Personal QR you can spin, or tap for a brightness boost  | QR scanner to charge a ticket or redeem a reward                   |
+| Live NMXN balance and activity history                   | Quick-price buttons, no calculator needed                          |
+| Rewards catalog that shows what you can and can't afford | Merch tracked separately at its own rate                           |
+| In-app account deletion                                  | Cashback rates, promos and rewards change live, with no app update |
 
 ## Screenshots
 
@@ -51,39 +51,43 @@ It's a single app with two roles:
 
 ## Tech stack
 
-| | |
-|---|---|
-| **Mobile** | **Expo SDK 57** · **React Native** (New Architecture) · **React 19** · React Navigation |
-| **Motion & feel** | **Reanimated 4** · Gesture Handler · Expo Haptics · Expo Brightness |
-| **Backend** | **Firebase Auth** · **Cloud Firestore** |
-| **Security** | **Firestore Security Rules** · Firebase Emulator test suite |
-| **Delivery** | **EAS Build & Submit** · App Store · Google Play |
-| **Web** | **Firebase Hosting** · **Cloudflare** · iOS Universal Links / Android App Links · custom-domain email |
+|                   |                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| **Mobile**        | **Expo SDK 57** · **React Native** (New Architecture) · **React 19** · React Navigation               |
+| **Motion & feel** | **Reanimated 4** · Gesture Handler · Expo Haptics · Expo Brightness                                   |
+| **Backend**       | **Firebase Auth** · **Cloud Firestore**                                                               |
+| **Security**      | **Firestore Security Rules** · Firebase Emulator test suite                                           |
+| **Delivery**      | **EAS Build & Submit** · App Store · Google Play                                                      |
+| **Web**           | **Firebase Hosting** · **Cloudflare** · iOS Universal Links / Android App Links · custom-domain email |
 
 ## Engineering highlights
 
 ### A ledger the client can't cheat
-No backend server: the app writes straight to Firestore, so the security rules are the backend.
+
+The app writes straight to Firestore, which makes the security rules the backend.
+
 - Every balance change is written atomically with its own linked transaction record.
-- Only staff can add balance to clients.
-- Every different transaction is typed with its own icon. And server-side caps for every transaction.
-- Customers read only their own data and can never change their balance.
+- Only staff can add balance points to members.
+- Every different transaction is typed with its own icon.
+- Server-side amount caps for every transaction.
+- Customers read only their own data and can't change their balance.
 - Double-charge protection on the scanner.
-- **78 automated rules tests** run against the Firebase emulator to cover these cases.
+- 78 automated rules tests run against the Firebase emulator to cover these cases.
 
 ### Live configuration
-Cashback rates by weekday, merch rate, quick prices, welcome bonus and rewards live in Firestore. The admin changes them in the app and every phone updates instantly.
+
+Easy to manage cashback rates by weekday, merch rate, quick prices, welcome bonus and rewards live in Firestore. Once the admin changes them in the app every phone updates instantly.
 
 ## Project delivery
 
-Mar – Dec 2026 · Sole developer, from start to finish.
+The journey went through Mar – Dec 2026 as a Sole developer, from start to finish.
 
-| Phase | Delivered |
-|---|---|
-| **Discovery & MVP** | Requirements with the client, working prototype tested by staff |
-| **Product build** | Customer and bartender apps, rewards system, admin tools |
-| **Security & QA** | Hardened database rules, automated test suite |
-| **Launch** | Published on the App Store and Google Play, website and branded email |
+| Phase               | Delivered                                                             |
+| ------------------- | --------------------------------------------------------------------- |
+| **Discovery & MVP** | Requirements with the client, working prototype tested by staff       |
+| **Product build**   | Customer and bartender apps, rewards system, admin tools              |
+| **Security & QA**   | Hardened database rules, automated test suite                         |
+| **Launch**          | Published on the App Store and Google Play, website and branded email |
 
 ---
 
